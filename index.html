@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Best Fried Chicken - Mubende | Order Online</title>
+<meta name="description" content="Fresh and crispy fried chicken in Mubende, prepared fresh with every order. Order online and get it delivered.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <strong class="logo">BFC <span>Best Fried Chicken - Mubende</span></strong>
+  <a class="call" href="#order">Order now</a>
+</header>
+
+<section class="hero">
+  <h1>Best Fried Chicken</h1>
+  <p class="sub">Fresh &amp; crispy, prepared fresh with every order. Delivered in Mubende Town.</p>
+  <p class="open" id="openNote"></p>
+  <a class="btn" href="#menu">See the menu</a>
+  <!-- PLACEHOLDER: replace with a real photo, e.g. <img src="images/hero.jpg" alt="Fried chicken and fries"> -->
+  <div class="ph hero-ph">Hero photo here</div>
+</section>
+
+<section class="how" aria-labelledby="howh">
+  <h2 id="howh">How to order</h2>
+  <ol>
+    <li><b>Pick your meal.</b> Choose at least one dish, then add extras if you like.</li>
+    <li><b>Fill in your details.</b> Give your name, phone number and where to deliver.</li>
+    <li><b>Send on WhatsApp.</b> Tap the button. Your order opens in WhatsApp, press Send. We confirm and bring it.</li>
+  </ol>
+</section>
+
+<main>
+<section id="menu">
+  <h2>Meals</h2>
+  <div class="grid" id="dishes"></div>
+  <h2>Add-ons</h2>
+  <p class="note">Add-ons cannot be ordered alone. Pick a meal first.</p>
+  <div class="grid addons" id="addons"></div>
+</section>
+
+<section id="order">
+  <h2>Your order</h2>
+  <div id="summary" class="summary"></div>
+  <form id="form" novalidate>
+    <label>Your name <input id="name" autocomplete="name" required></label>
+    <label>Phone number <input id="phone" type="tel" inputmode="tel" placeholder="07XXXXXXXX" autocomplete="tel" required></label>
+    <fieldset>
+      <legend>How do you want it?</legend>
+      <label class="radio"><input type="radio" name="mode" value="delivery" checked> Delivery (Mubende town)</label>
+      <label class="radio"><input type="radio" name="mode" value="pickup"> I will pick Up (At BFC)</label>
+    </fieldset>
+    <div id="addrBox">
+      <label>Area or village <input id="area" placeholder="e.g. Kasaana, Main Street, Kasenyi?Caltex"></label>
+      <label>Landmark or directions <input id="landmark" placeholder="Near a shop, school, church..."></label>
+    </div>
+    <fieldset>
+      <legend>How will you pay?</legend>
+      <label class="radio"><input type="radio" name="pay" value="Cash on delivery / pickup" checked> Cash on Delivery</label>
+      <label class="radio"><input type="radio" name="pay" value="MTN Mobile Money"> MTN Mobile Money</label>
+      <label class="radio"><input type="radio" name="pay" value="Airtel Money"> Airtel Money</label>
+    </fieldset>
+    <label>Extra instructions for the kitchen (optional) <input id="notes" placeholder="e.g. no pepper, extra sauce, pepsi etc"></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn wide" type="submit" id="send">Send order Now</button>
+  </form>
+</section>
+
+<section class="pay">
+  <h2>How to pay</h2>
+  <ul>
+    <li><b>Cash:</b> pay the Rider when your food arrives; must have loyalty card, or pay at the shop for pickup.</li>
+    <li><b>MTN Mobile Money:</b> dial *165#, choose Send Money, enter the number we give you on WhatsApp, enter the amount, confirm with your PIN.</li>
+    <li><b>Airtel Money:</b> dial *185#, choose Send Money, enter the number we give you on WhatsApp, enter the amount, confirm with your PIN.</li>
+    <li><b>Stay Safe | Beera Steady:</b> only pay to the number we confirm on WhatsApp. Never share your Mobile Money PIN with anyone.</li>
+    <li><b>Delivery Code:</b> after you send your order, you get a 4-digit code. Tell it to the rider only when you receive your food. It proves the order is yours.</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p><b>Best Fried Chicken -New Taxi Park, Mubende</b></p>
+  <p>Open every day, 7AM - 10PM. Orders are prepared for less than 15 minutes</p>
+  <p>Location: New Taxi Park, Mubende</p>
+  <p>Call | Whatsapp: <a href="tel:0786436373">0786436373</a> / <a href="tel:0750626863">0750626863</a></p>
+</footer>
+
+<div class="bar" id="bar" hidden><span id="barText"></span><a href="#order">View order</a></div>
+<script src="script.js"></script>
+</body>
+</html>
