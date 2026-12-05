@@ -1,7 +1,7 @@
 /* BFC - Best Fried Chicken, Mubende. Edit CONFIG and the menu lists below. */
 const CONFIG = {
-  shop: "Best Fried Chicken - Mubende",
-  whatsapp: "256786436373",   // TODO: replace with the team's order number (format 2567XXXXXXXX, no + or spaces)
+  shop: "Best Fried Chicken | Mubende",
+  whatsapp: "256766845860",   // TODO: replace with the team's order number (format 2567XXXXXXXX, no + or spaces)
   deliveryFee: 3000,          // UGX, delivery inside Mubende town. Change when agreed. Pickup is free.
   freeSodaFrom: 30000,        // UGX food total that earns a free soda (set 0 to switch off)
   openHour: 7, closeHour: 22
