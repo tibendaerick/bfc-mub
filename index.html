@@ -1,92 +1,125 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Best Fried Chicken Mubende | Order Online Here</title>
-<meta name="description" content="Fresh and crispy fried chicken in Mubende, prepared fresh with every order. Order online and get it delivered.">
-<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8590c">
+<title>Fresh & Crispy Chicken Mubende | Digital Menu &amp; Delivery Menu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⏱️%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/favicon.png?v=2">
+<link rel="apple-touch-icon" href="assets/favicon.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>try{var t=localStorage.getItem('alma_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<header class="top">
-  <strong class="logo">BFC <span>Best Fried Chicken | Mubende</span></strong>
-  <a class="call" href="#order">Order now</a>
-</header>
+  <script src="splash.js"></script>
 
-<section class="hero">
-  <h1>Best Fried Chicken</h1>
-  <p class="sub">Fresh &amp; crispy, prepared fresh with every order. Delivered in Mubende Town.</p>
-  <p class="open" id="openNote"></p>
-  <a class="btn" href="#menu">Our Chefs</a>
-  <!-- PLACEHOLDER: replace with a real photo, e.g. <img src="images/hero.jpg" alt="Fried chicken and fries"> -->
-  <div class="ph hero-ph">Chef photo here</div>
-</section>
+<header class="header"><div class="wrap">
+  <div class="brand">
+    <div><h1>FRESH & CRISPY <span>MUBENDE</span></h1><small>Tasty, Crispy. Located at Central Market Room C1-9</small></div>
+    <button id="themeBtn" class="pill" aria-label="Toggle dark mode">🌙</button>
+  </div>
+  <div class="actions">
+    <select id="loc" aria-label="Choose your table or delivery"></select>
+    <button id="waiterBtn" class="pill">🔔 Sales Team</button>
+    <button id="billBtn" class="pill locked">🧾 Bill <span id="billIcon">🔒</span></button>
+  </div>
+</div></header>
 
-<section class="how" aria-labelledby="howh">
-  <h2 id="howh">How to order</h2>
-  <ol>
-    <li><b>Pick your meal.</b> Choose at least one dish, then add extras if you like.</li>
-    <li><b>Fill in your details.</b> Give your name, phone number and where to deliver.</li>
-    <li><b>Send on WhatsApp.</b> Tap the button. Your order opens in WhatsApp, press Send. We confirm payments and bring your food.</li>
-  </ol>
-</section>
+<div class="wrap controls">
+  <div class="search"><span>🔍</span><input id="search" type="search" placeholder="Search burger, mubende giant box..." autocomplete="off"></div>
+  <nav class="cats" id="cats">
+    <button class="cat active" data-cat="all">All Items</button>
+    <button class="cat" data-cat="daily_favorites">Daily Favorites</button>
+    <button class="cat" data-cat="best_single">Best Single</button>
+    <button class="cat" data-cat="mains">Mains</button>
+    <button class="cat" data-cat="daily_special">Daily Special</button>
+    <button class="cat" data-cat="family_group">Family/Group</button>
+    <button class="cat" data-cat="add_ons">Add Ons</button>
+  </nav>
+</div>
 
-<main>
-<section id="menu">
-  <h2>Meals</h2>
-  <div class="grid" id="dishes"></div>
-  <h2>Add-ons</h2>
-  <p class="note">Add-ons cannot be ordered alone. Pick a meal first.</p>
-  <div class="grid addons" id="addons"></div>
-</section>
+<main class="wrap grid" id="menu"></main>
 
-<section id="order">
-  <h2>Your order</h2>
-  <div id="summary" class="summary"></div>
-  <form id="form" novalidate>
-    <label>Your name <input id="name" autocomplete="name" required></label>
-    <label>Phone number <input id="phone" type="tel" inputmode="tel" placeholder="07XXXXXXXX" autocomplete="tel" required></label>
-    <fieldset>
-      <legend>How do you want it?</legend>
-      <label class="radio"><input type="radio" name="mode" value="delivery" checked> Delivery (Within Mubende Town)</label>
-      <label class="radio"><input type="radio" name="mode" value="pickup"> I will pick Up (At BFC)</label>
-    </fieldset>
-    <div id="addrBox">
-      <label>Area or village <input id="area" placeholder="e.g. Kasaana, Main Street, Kasenyi/Caltex"></label>
-      <label>Landmark or directions <input id="landmark" placeholder="Near CPS, Bank, Church..."></label>
+<button id="cartBar" class="cartbar hidden"><span><i id="cartCount">0</i>View order</span><span id="cartTotal">UGX __</span></button>
+
+<!-- Cart -->
+<div id="cartSheet" class="overlay"><div class="sheet">
+  <div class="grab"></div>
+  <div class="sh-head"><h3>Your Order</h3><button class="x" data-close aria-label="Close">&times;</button></div>
+  <div class="sh-body">
+    <div id="cartList"></div>
+    <label class="lbl" for="notes">Special instructions</label>
+    <textarea id="notes" class="f" maxlength="300" placeholder="e.g. no chilli, Pepsi for soda, no onions"></textarea>
+    <div id="delivery" class="hidden">
+      <label class="lbl" id="dLabel">Delivery Details</label>
+      <input id="dName" class="f" placeholder="Full name *" autocomplete="name">
+      <input id="dPhone" class="f" type="tel" placeholder="WhatsApp / phone number *" autocomplete="tel">
+      <input id="dAddr" class="f" placeholder="Landmark / address *">
+      <select id="dArea" class="f"><option value="in">Within Mubende Town</option><option value="out">Outskirts e.g Kasenyi, Kirungi etc</option></select>
+      <p id="pickNote" class="mut hidden" style="margin-top:8px;font-size:.85rem">⏱️ Ready in about 5–10 minutes.</p>
     </div>
-    <fieldset>
-      <legend>How will you pay?</legend>
-      <label class="radio"><input type="radio" name="pay" value="Cash on delivery / pickup" checked> Cash on Delivery</label>
-      <label class="radio"><input type="radio" name="pay" value="MTN Mobile Money"> MTN Mobile Money</label>
-      <label class="radio"><input type="radio" name="pay" value="Airtel Money"> Airtel Money</label>
-    </fieldset>
-    <label>Extra instructions for the kitchen (optional) <input id="notes" placeholder="e.g. no pepper, extra sauce, pepsi etc"></label>
-    <p class="err" id="err" role="alert"></p>
-    <button class="btn wide" type="submit" id="send">Send order Now</button>
-  </form>
-</section>
+    <label class="lbl" for="pay">Payment Method</label>
+    <select id="pay" class="f"><option>Cash</option><option>Mobile Money</option></select>
+    <input id="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="sum">
+      <div><span>Food Subtotal</span><span id="sSub">UGX 0</span></div>
+      <div><span id="sFeeLbl">Service Fee</span><span id="sFee">UGX 0</span></div>
+      <div class="tot"><span>Total</span><span id="sTot">UGX 0</span></div>
+    </div>
+  </div>
+  <div class="sh-foot"><button id="placeBtn" class="cta">Place Order</button></div>
+</div></div>
 
-<section class="pay">
-  <h2>How to pay</h2>
-  <ul>
-    <li><b>Cash:</b> pay the Rider when your food arrives; must have loyalty card, or pay at the shop for pickup.</li>
-    <li><b>MTN Mobile Money:</b> dial *165#, choose Send Money, enter the number we give you on WhatsApp, enter the amount, confirm with your PIN.</li>
-    <li><b>Airtel Money:</b> dial *185#, choose Send Money, enter the number we give you on WhatsApp, enter the amount, confirm with your PIN.</li>
-    <li><b>Stay Safe | Beera Steady:</b> only pay to the number we confirm on WhatsApp. Never share your Mobile Money PIN with anyone.</li>
-    <li><b>Delivery Code:</b> after you send your order, you get a 4-digit code. Tell it to the rider only when you receive your food. It proves the order is yours.</li>
-  </ul>
-</section>
-</main>
+<!-- Sent -->
+<div id="sentSheet" class="overlay"><div class="sheet">
+  <div class="grab"></div>
+  <div class="sh-head"><h3>Almost Done</h3><button class="x" data-close aria-label="Close">&times;</button></div>
+  <div class="sh-body">
+    <p>Order <b id="sentId"></b> is Ready.</p>
+    <p style="margin-top:8px"><b>Tap the green button, Send order to kitchen</b> The Sales team only receives your order after you send it.</p>
+  </div>
+  <div class="sh-foot"><a id="waLink" class="cta" target="_blank" rel="noopener">📲 Send Order Here</a></div>
+</div></div>
 
-<footer>
-  <p><b>Best Fried Chicken -New Taxi Park, Mubende</b></p>
-  <p>Open every day, 7AM - 10PM. Orders are prepared for less than 15 minutes</p>
-  <p>Location: New Taxi Park | Mubende</p>
-  <p>Call | Whatsapp: <a href="tel:0766845860">Sales Manager</a> / <a href="tel:0766845860">Complaints Desk</a></p>
+<!-- Waiter -->
+<div id="waiterSheet" class="overlay"><div class="sheet">
+  <div class="grab"></div>
+  <div class="sh-head"><h3>Contact the Sales Team</h3><button class="x" data-close aria-label="Close">&times;</button></div>
+  <div class="sh-body"><div class="wopts">
+    <button data-w="Delayed order">Delayed Order</button>
+    <button data-w="Missed order">Missed Order</button>
+    <button data-w="General assistance">General Assistance</button>
+  </div></div>
+</div></div>
+
+<!-- Bill -->
+<div id="billSheet" class="overlay"><div class="sheet">
+  <div class="grab"></div>
+  <div class="sh-head"><h3>Request your Bill</h3><button class="x" data-close aria-label="Close">&times;</button></div>
+  <div class="sh-body"><div id="billList"></div></div>
+</div></div>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<footer class="app-footer">
+  <div class="footer-content">
+    <div class="brand-signature">
+      <span class="powered-by">Powered &amp; Engineered by</span>
+      <h3 class="agency-name">NexUp Technologies</h3>
+      <p class="agency-tagline">Digital Solutions &amp; Enterprise Automation</p>
+    </div>
+    <div class="footer-meta">
+      <p>&copy; copyright 2026 NexUp Technologies. All Rights Reserved.</p>
+      <p class="verification-badge">Verified Food Handler • Terms & Conditions apply</p>
+    </div>
+  </div>
 </footer>
 
-<div class="bar" id="bar" hidden><span id="barText"></span><a href="#order">View my order</a></div>
-<script src="script.js"></script>
+<script src="menu-data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
